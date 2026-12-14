@@ -1,3 +1,5 @@
+import { asset } from "./base";
+
 // Every fact on the page lives here once (taste-skill copy.md: one fact, one wording).
 // Board specs are the makers' published figures for each board.
 
@@ -19,8 +21,8 @@ export type Photo = {
 };
 
 const img = (id: string, w: number, h: number, alt: string, max = 1280): Photo => ({
-  src: `/assets/img/photo-${id}.webp`,
-  srcSet: `/assets/img/photo-${id}-500.webp 500w, /assets/img/photo-${id}-960.webp 960w, /assets/img/photo-${id}.webp ${max}w`,
+  src: asset(`/assets/img/photo-${id}.webp`),
+  srcSet: [`-500.webp 500w`, `-960.webp 960w`, `.webp ${max}w`].map((v) => asset(`/assets/img/photo-${id}${v}`)).join(", "),
   width: w,
   height: h,
   alt,

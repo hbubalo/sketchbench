@@ -1,6 +1,7 @@
 import { SITE } from "@/lib/content";
 import Arrow from "./Arrow";
 import HeroTilt from "./HeroTilt";
+import { asset } from "@/lib/base";
 
 // Hero `stage`: one cut-out Uno on the putty ground, the word ARDUINO set huge behind it so the
 // board sits in front of the type (the depth comes from the layering, not from a 3D render).
@@ -8,7 +9,7 @@ import HeroTilt from "./HeroTilt";
 // its own wrapper (scroll drift, pointer tilt, entrance), so no two animations fight one property.
 // Photo: "Arduino-uno-perspective-transparent", Creative Tools, CC BY 2.0 (Wikimedia Commons).
 export default function Hero() {
-  const src = "/assets/img/uno-cutout";
+  const src = asset("/assets/img/uno-cutout");
   return (
     <section className="hero hero--stage" data-hero-enter aria-labelledby="hero-h">
       <div className="wrap">

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Figtree, Martian_Mono, Sora } from "next/font/google";
 import { SITE } from "@/lib/content";
+import { asset } from "@/lib/base";
 import KitScripts from "@/components/KitScripts";
 import "./globals.css";
 import "./page.css";
@@ -34,12 +35,14 @@ const ROOT_TOKENS = `:root {
 export const metadata: Metadata = {
   title: SITE.title,
   description: SITE.description,
-  icons: { icon: { url: "/favicon.svg", type: "image/svg+xml" } },
+  // the deployed origin (set by the deploy workflow), so share images resolve to the live site
+  ...(process.env.NEXT_PUBLIC_SITE_ORIGIN ? { metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_ORIGIN) } : {}),
+  icons: { icon: { url: asset("/favicon.svg"), type: "image/svg+xml" } },
   openGraph: {
     type: "website",
     title: "Sketchbench: Arduino boards compared for first-time makers",
     description: "Six boards side by side, four first projects and how a sketch runs.",
-    images: ["/share.jpg"],
+    images: [asset("/share.jpg")],
   },
   twitter: { card: "summary_large_image" },
   // canonical: add once the guide has its own domain
@@ -70,15 +73,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       suppressHydrationWarning
     >
       <head>
-        <link rel="stylesheet" href="/assets/system.css" />
-        <link rel="stylesheet" href="/assets/ui/cards.css" />
-        <link rel="stylesheet" href="/assets/motion/motion.css" />
-        <link rel="stylesheet" href="/assets/backgrounds/backgrounds.css" />
-        <link rel="stylesheet" href="/assets/layout/layout.css" />
-        <link rel="stylesheet" href="/assets/icons/icon.css" />
-        <link rel="stylesheet" href="/assets/ui/base.css" />
-        <link rel="stylesheet" href="/assets/ui/code/fragment.css" />
-        <link rel="stylesheet" href="/assets/diagrams/diagram.css" />
+        <link rel="stylesheet" href={asset("/assets/system.css")} />
+        <link rel="stylesheet" href={asset("/assets/ui/cards.css")} />
+        <link rel="stylesheet" href={asset("/assets/motion/motion.css")} />
+        <link rel="stylesheet" href={asset("/assets/backgrounds/backgrounds.css")} />
+        <link rel="stylesheet" href={asset("/assets/layout/layout.css")} />
+        <link rel="stylesheet" href={asset("/assets/icons/icon.css")} />
+        <link rel="stylesheet" href={asset("/assets/ui/base.css")} />
+        <link rel="stylesheet" href={asset("/assets/ui/code/fragment.css")} />
+        <link rel="stylesheet" href={asset("/assets/diagrams/diagram.css")} />
         <style dangerouslySetInnerHTML={{ __html: ROOT_TOKENS }} />
         {/* the hero's entrance: words wait for <HeroEntrance>, or fade in by CSS at 1200ms if it is late */}
         <script
@@ -87,7 +90,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               "document.documentElement.classList.add('he-wait');setTimeout(function(){document.documentElement.classList.add('he-late')},1200)",
           }}
         />
-        <script src="/assets/backgrounds/backgrounds.js" />
+        <script src={asset("/assets/backgrounds/backgrounds.js")} />
       </head>
       <body>
         {/* type: product (hardware guide), site-kind tech
