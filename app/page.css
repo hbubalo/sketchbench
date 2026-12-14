@@ -183,3 +183,9 @@
 @media (max-width: 639px) {
   .spec-row__link { flex-direction: row; align-items: baseline; justify-content: space-between; width: 100%; gap: var(--s-3); }
 }
+
+/* The close and the footer share one screen of fixed height. Opening the photo credits adds ten
+   lines to the footer's links row, which squeezed the close above it until the big name ran over
+   the links. With the credits open the footer grows instead: each row takes its own height. */
+footer.closing:has(.credits[open]) { height: auto; min-height: 100vh; min-height: 100svh; }
+footer.closing:has(.credits[open]) > .wrap { height: auto; grid-template-rows: auto auto; }
