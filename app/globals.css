@@ -1,0 +1,36 @@
+/*
+  Design tokens.
+  The page runs on the taste-skill system (public/assets/system.css): one grid, one spacing scale,
+  one type scale, one radius family. Tailwind is loaded WITHOUT preflight, in layers, so the kit's
+  unlayered base styles always win, and its theme is mapped onto the same tokens below. Use
+  Tailwind utilities (prefixed `tw:`, so they never collide with kit classes such
+  as .grid or .start-7) only for page CSS inside a visual (the spec table), never for a second scale.
+
+  Deal (taste-skill, plan line 2):
+    palette putty-black-teal: a warm stone ground like an anti-static bench mat, near-black ink,
+    one teal accent close to the solder-mask green-blue of a bare board.
+    type sora (Sora display / Figtree text / Martian Mono code), radius soft.
+*/
+@import "tailwindcss/theme.css" layer(theme) prefix(tw);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+/* The dealt :root palette lives in app/layout.tsx as an inline <style> AFTER the kit's
+   stylesheets (system.css ships its own defaults, so it must come last). */
+
+/* Tailwind's theme points at the kit's live tokens, so utilities follow a section's ground
+   (.ground-inverse flips --ink, --bg, --line) instead of fixing a colour. */
+@theme inline {
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-ground: var(--bg);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-accent: var(--action);
+  --font-display: var(--font-display);
+  --font-sans: var(--font-text);
+  --font-mono: var(--font-mono);
+  --spacing: 4px;           /* the kit's 4px base: p-2 = 8, p-4 = 16, p-6 = 24, p-12 = 48 */
+  --radius-sm: var(--r-sm);
+  --radius-md: var(--r-md);
+  --radius-lg: var(--r-lg);
+}

@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-14T12:30:00Z",
+  "title": "Design System: Sketchbench",
+  "extensions": {
+    "colorMeta": {
+      "bench-putty": { "role": "neutral", "displayName": "Bench Putty", "canonical": "#dedad3", "tonalRamp": ["#2a2826", "#45423e", "#635f59", "#837e77", "#a39e96", "#c2bdb5", "#dedad3", "#f1efeb"] },
+      "bench-putty-deep": { "role": "neutral", "displayName": "Bench Putty Deep", "canonical": "#d3cec6" },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#0a0a0a" },
+      "ink-muted": { "role": "neutral", "displayName": "Ink Muted", "canonical": "#55514c" },
+      "solder-teal": { "role": "primary", "displayName": "Solder Teal", "canonical": "#256f82", "tonalRamp": ["#0d2a32", "#154452", "#1d5a6b", "#256f82", "#3f8a9d", "#6aa8b8", "#a3cad4", "#dbecf0"] },
+      "solder-teal-ink": { "role": "primary", "displayName": "Solder Teal Ink", "canonical": "#ffffff" },
+      "night-ground": { "role": "neutral", "displayName": "Night Ground", "canonical": "#0a0a0a" },
+      "night-surface": { "role": "neutral", "displayName": "Night Surface", "canonical": "#151515" },
+      "night-ink": { "role": "neutral", "displayName": "Night Ink", "canonical": "#dedad3" },
+      "night-muted": { "role": "neutral", "displayName": "Night Muted", "canonical": "#84827e" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "The hero h1 only." },
+      "headline": { "displayName": "Headline", "purpose": "One h2 per section." },
+      "title": { "displayName": "Title", "purpose": "Tile and card headings." },
+      "lead": { "displayName": "Lead", "purpose": "Hero paragraph and section intros." },
+      "body": { "displayName": "Body", "purpose": "FAQ answers and card copy." },
+      "small": { "displayName": "Small", "purpose": "Meta lines." },
+      "label": { "displayName": "Label", "purpose": "Table headers, menu columns, button text." },
+      "code": { "displayName": "Code", "purpose": "Real code and real values only." }
+    },
+    "shadows": [
+      { "name": "card-lift", "value": "0 1px 2px rgb(0 0 0 / .06), 0 14px 32px -18px rgb(0 0 0 / .3)", "purpose": "Kit hover lift on linked cards only." }
+    ],
+    "motion": [
+      { "name": "ease", "value": "cubic-bezier(0.23, 1, 0.32, 1)", "purpose": "The one UI curve, strong ease-out." },
+      { "name": "press", "value": "110ms", "purpose": "Button and tile press." },
+      { "name": "hover-in", "value": "150ms", "purpose": "Colour answers on hover." },
+      { "name": "hover-out", "value": "120ms", "purpose": "Release back to rest." },
+      { "name": "image-zoom", "value": "600ms in / 400ms out", "purpose": "Photo 1.03 inside its mask." },
+      { "name": "hero-entrance", "value": "720ms words, 90ms line offset; photo 1200ms", "purpose": "The single authored moment." }
+    ],
+    "breakpoints": [
+      { "name": "phone", "value": "max-width: 639px" },
+      { "name": "tablet", "value": "640px to 1023px" },
+      { "name": "desktop", "value": "min-width: 1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one teal action: Find your board.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Find your board<svg width=\"14\" height=\"14\" viewBox=\"0 0 14 14\" aria-hidden=\"true\"><path d=\"M3 7h8M7.5 3.5L11 7l-3.5 3.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 24px; border-radius: 8px; background: #256f82; color: #fff; font: 500 16px/1 Figtree, system-ui, sans-serif; text-decoration: none; transition: transform 120ms cubic-bezier(0.23,1,0.32,1), background-color 120ms cubic-bezier(0.23,1,0.32,1); } .ds-btn-primary:hover { background: #1d5a6b; transform: translateY(-1px); } .ds-btn-primary:focus-visible { outline: 2px solid #0a0a0a; outline-offset: 3px; } .ds-btn-primary:active { transform: translateY(1px) scale(0.97); transition-duration: 110ms; }"
+    },
+    {
+      "name": "Secondary Link Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Text link with underline; only the underline answers hover.",
+      "html": "<a class=\"ds-btn-secondary\" href=\"#\">See first projects</a>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; height: 44px; color: #0a0a0a; font: 500 16px/1 Figtree, system-ui, sans-serif; text-decoration: underline 1px color-mix(in oklab, #0a0a0a 20%, transparent); text-underline-offset: 4px; transition: text-decoration-color 120ms cubic-bezier(0.23,1,0.32,1), transform 110ms cubic-bezier(0.23,1,0.32,1); } .ds-btn-secondary:hover { text-decoration-color: #0a0a0a; } .ds-btn-secondary:focus-visible { outline: 2px solid #0a0a0a; outline-offset: 3px; border-radius: 4px; } .ds-btn-secondary:active { transform: scale(0.97); }"
+    },
+    {
+      "name": "Board Tile",
+      "kind": "card",
+      "refersTo": "tile",
+      "description": "Linked photo tile with a title and meta line.",
+      "html": "<a class=\"ds-tile\" href=\"#\"><div class=\"ds-tile__media\"><div class=\"ds-tile__img\"></div></div><h3>Uno</h3><p>ATmega328P · 14 digital pins · 5 V</p></a>",
+      "css": ".ds-tile { display: block; width: 280px; color: #0a0a0a; text-decoration: none; font-family: Figtree, system-ui, sans-serif; } .ds-tile__media { aspect-ratio: 4 / 3; border-radius: 20px; overflow: clip; transition: transform 200ms cubic-bezier(0.23,1,0.32,1); } .ds-tile__img { width: 100%; height: 100%; background: #256f82; transition: transform 400ms cubic-bezier(0.23,1,0.32,1); } .ds-tile:hover .ds-tile__img { transform: scale(1.03); transition-duration: 600ms; } .ds-tile h3 { margin: 16px 0 4px; font: 500 18px/1.3 Figtree, system-ui, sans-serif; text-decoration: underline 1px transparent; text-underline-offset: 4px; transition: text-decoration-color 150ms; } .ds-tile:hover h3 { text-decoration-color: currentColor; } .ds-tile p { margin: 0; font-size: 13px; color: #55514c; } .ds-tile:focus-visible { outline: 2px solid #0a0a0a; outline-offset: 4px; border-radius: 20px; } .ds-tile:active .ds-tile__media { transform: scale(0.98); transition-duration: 110ms; }"
+    },
+    {
+      "name": "Spec Table Row",
+      "kind": "custom",
+      "description": "48px rows, 1px rules, tabular numerals, weight-only flag.",
+      "html": "<table class=\"ds-spec\"><thead><tr><th>Board</th><th>Clock</th><th>Logic</th></tr></thead><tbody><tr><th>Uno R3</th><td>16 MHz</td><td>5 V</td></tr><tr><th>Nano ESP32</th><td>240 MHz</td><td class=\"is-flag\">3.3 V</td></tr></tbody></table>",
+      "css": ".ds-spec { width: 480px; border-collapse: collapse; font: 400 16px/1.5 Figtree, system-ui, sans-serif; font-variant-numeric: tabular-nums; color: #0a0a0a; background: #dedad3; } .ds-spec th, .ds-spec td { text-align: left; font-weight: 400; padding: 12px 16px 12px 0; border-bottom: 1px solid color-mix(in oklab, #0a0a0a 11%, transparent); } .ds-spec thead th { font-size: 13px; font-weight: 500; color: #55514c; border-bottom-color: color-mix(in oklab, #0a0a0a 20%, transparent); } .ds-spec tbody th { font-weight: 500; } .ds-spec .is-flag { font-weight: 500; } .ds-spec .is-flag::after { content: ' · 3.3 V parts only'; color: #55514c; font-weight: 400; } .ds-spec tbody tr { transition: background-color 120ms; } .ds-spec tbody tr:hover { background: color-mix(in oklab, #0a0a0a 5%, transparent); }"
+    },
+    {
+      "name": "Navigation Bar",
+      "kind": "nav",
+      "description": "One fixed opaque bar: mark, links, one teal action.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav__logo\" href=\"#\">Sketchbench</a><div class=\"ds-nav__links\"><a href=\"#\">Boards</a><a href=\"#\">Compare</a><a href=\"#\">Projects</a></div><a class=\"ds-nav__cta\" href=\"#\">Find your board</a></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; gap: 32px; height: 72px; padding: 0 24px; background: #dedad3; border-bottom: 1px solid color-mix(in oklab, #0a0a0a 11%, transparent); font-family: Figtree, system-ui, sans-serif; } .ds-nav__logo { font: 500 20px/1 Sora, system-ui, sans-serif; color: #0a0a0a; text-decoration: none; } .ds-nav__links { display: flex; gap: 24px; flex: 1; } .ds-nav__links a { color: #0a0a0a; text-decoration: none; font-size: 15px; transition: color 120ms; } .ds-nav__links a:hover { color: #256f82; } .ds-nav a:focus-visible { outline: 2px solid #0a0a0a; outline-offset: 3px; border-radius: 4px; } .ds-nav__cta { height: 40px; display: inline-flex; align-items: center; padding: 0 20px; border-radius: 8px; background: #256f82; color: #fff; text-decoration: none; font-weight: 500; } .ds-nav__cta:active { transform: scale(0.97); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Workbench",
+    "overview": "Sketchbench reads like a maker's bench under good light. The ground is putty, the colour of an anti-static mat. The ink is near-black. The one colour is a teal taken from the solder mask of a bare board. Every picture is a real board, a real breadboard or a real bench, never a render or an illustration. The page is a calm, practical place to make one decision: which board to buy first.\n\nThe system is built on the taste-skill kit in `public/assets/` (grid, type scale, buttons, nav, hover and press). The kit is never edited. Page CSS (`app/page.css`, `app/motion.css`) adds only what sits inside a visual or what the kit lacks, and it always reads the kit's tokens.",
+    "keyCharacteristics": [
+      "One screen per section: every h2 sits 120px under its section's top.",
+      "One accent colour, used only for the primary action and its echoes.",
+      "Real photographs only, every one with descriptive alt text.",
+      "Motion that answers a press or a hover. The hero entrance is the only authored moment.",
+      "Hierarchy comes from weight and size, never from extra colour."
+    ],
+    "rules": [
+      { "name": "The One Teal Rule", "body": "Teal marks the action a visitor can take, and nothing else. If a second element wants colour, give it weight instead.", "section": "colors" },
+      { "name": "The Weight Not Colour Rule", "body": "A warning a buyer must notice (3.3 V logic in the spec table) is set in weight 500 with a muted suffix, never in red or teal.", "section": "colors" },
+      { "name": "The Flat Bench Rule", "body": "Nothing floats unless it is a link a visitor can lift.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do use teal (#256f82) only for the primary action.",
+      "Do keep every h2 at the 120px section top, and let a short section end on empty ground.",
+      "Do use real photographs with descriptive alt text, framed at a 20px radius.",
+      "Do animate only `transform`, `opacity` and colour with `--ease`, and list the transition properties explicitly.",
+      "Do add `m-nolift` to any `.card` that is not a link.",
+      "Do keep body and label text at or above 4.5:1 on its own ground. Ink Muted on putty measures 5.65:1.",
+      "Do put page CSS in `app/page.css` or `app/motion.css`, reading the kit's tokens. Use Tailwind (prefixed `tw:`) only inside a visual."
+    ],
+    "donts": [
+      "Don't edit anything in `public/assets/`. Override it from the page layer instead.",
+      "Don't add eyebrow kickers, section numbers used as decoration, gradient text, or glass effects.",
+      "Don't use colour to flag specs. Use weight.",
+      "Don't add a second scroll-triggered entrance or identical section fades. The hero owns the only moment.",
+      "Don't render `<script>` tags inside React components. Pass data through attributes.",
+      "Don't let a table scroll sideways on a phone."
+    ]
+  }
+}

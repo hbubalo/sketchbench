@@ -1,0 +1,124 @@
+/*
+  Page motion layer, on top of the kit's assets/motion/motion.css (never edited).
+  Easing: one family, --ease (strong ease-out, set with the palette tokens in app/layout.tsx),
+  which the kit's --m-ease already reads. Properties: transform, scale, opacity and colour only,
+  so every move runs on the compositor at 60fps. Hover motion is gated to fine pointers; touch
+  gets press feedback only. Reduced motion keeps colour and opacity, drops movement.
+*/
+
+/* ------------------------------------------------------------ hero entrance: hold */
+/* components/HeroEntrance.tsx runs the timeline; this only holds the stage before first paint
+   (html.he-wait from the head script) and fades it in by itself if the script never arrives
+   (html.he-late, 1200ms). */
+@media screen {
+  html.he-wait:not(.he-run) .hero[data-hero-enter] :is(h1, .hero__lead, .btn-row > .btn, .stage__word, .stage__board) { opacity: 0; }
+  html.he-late:not(.he-run) .hero[data-hero-enter] :is(h1, .hero__lead, .btn-row > .btn, .stage__word, .stage__board) {
+    opacity: 1;
+    transition: opacity 400ms var(--ease);
+  }
+}
+
+/* ------------------------------------------------------------ hero: scroll depth */
+/* As the hero scrolls away the board lifts faster than the word behind it, so the two layers
+   part: the depth of the stage, told by the scroll. Scroll-driven CSS runs on the compositor;
+   browsers without it keep the still stage. Transforms live on the drift wrappers only. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .stage__drift--word  { animation: stage-word linear both; animation-timeline: scroll(root); animation-range: 0 100svh; }
+    .stage__drift--board { animation: stage-board linear both; animation-timeline: scroll(root); animation-range: 0 100svh; }
+  }
+}
+@keyframes stage-word  { to { transform: translateY(22%); opacity: 0.35; } }
+@keyframes stage-board { to { transform: translateY(-16%) scale(1.06); } }
+
+/* ------------------------------------------------------------ sections arrive as they enter */
+/* Each section's head and its first row of content rise 24px and fade in as they come into
+   view, tied to the scroll itself (no observer, no main-thread work). Only where supported. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    main > .section :is(.section-head, .grid > *, .spec-table tbody tr, .faq__item) {
+      animation: arrive linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+}
+@keyframes arrive { from { opacity: 0; transform: translateY(24px); } }
+
+/* each word in its own mask while the h1 rises; the descender room keeps g and y uncut */
+.he-w { display: inline-block; overflow: clip; vertical-align: top; padding-bottom: 0.14em; margin-bottom: -0.14em; }
+.he-w__in { display: inline-block; }
+
+/* ------------------------------------------------------------ press: every pressable answers */
+/* Buttons: the kit steps 1px on hover; the press goes a little deeper (0.97, Emil's range) and
+   lands in 110ms; the release is the kit's own transition back. Touch gets it too, because :active
+   is a press, not a hover. */
+html:not([data-motion="off"]) body .btn:active { transform: translateY(1px) scale(0.97); transition-duration: 110ms; }
+html:not([data-motion="off"]):is([data-buttons="arrow"], [data-buttons="block"]) body .btn--secondary:active { transform: scale(0.97); }
+
+/* no grey tap flash and no double-tap zoom delay on anything pressable */
+:is(a, button, .btn, .tile, summary) { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+/* a long press on a control never selects its label or opens the link callout */
+:is(button, .btn, summary, .nav__toggle) { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+
+/* Sticky hover on touch: a tap leaves :hover on until the next tap elsewhere, and the kit tints
+   buttons on hover without a pointer query, so a tapped button stayed tinted. Without a fine
+   pointer the hover look is the resting look; the press (:active) still answers the finger. */
+@media not all and (hover: hover) and (pointer: fine) {
+  html:not([data-motion="off"]) body .btn--primary:hover { background: var(--action); }
+  html:not([data-motion="off"]):is([data-buttons="arrow"], [data-buttons="block"]) body .btn--secondary:hover {
+    text-decoration-color: var(--line-strong);
+  }
+}
+/* the arrow look's secondary is a text link at every input: the kit's motion layer gave it a filled
+   box on hover, against system.css's own rule; it keeps the link look and only its underline darkens */
+html:not([data-motion="off"]):is([data-buttons="arrow"], [data-buttons="block"]) body .btn--secondary:hover {
+  background: none;
+  border-color: transparent;
+}
+
+/* Linked tiles (the board line-up): the photograph zooms 1.03 inside its mask on hover (kit); on
+   press the whole frame gives 2% under the finger, from its centre, then springs back on release. */
+html:not([data-motion="off"]) a.tile .tile__media { transition: transform 200ms var(--ease); }
+html:not([data-motion="off"]) a.tile:active .tile__media { transform: scale(0.98); transition-duration: 110ms; }
+/* the tile title answers the hover too, so the whole tile reads as one link */
+html:not([data-motion="off"]) a.tile .tile__head h3 {
+  text-decoration: underline 1px transparent;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 150ms var(--ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  html:not([data-motion="off"]) a.tile:hover .tile__head h3 { text-decoration-color: currentColor; }
+}
+
+/* the nav's menu card and its link rows press like tiles */
+html:not([data-motion="off"]) .menu-card:active .panel { transform: scale(0.98); transition: transform 110ms var(--ease); }
+
+/* ------------------------------------------------------------ hover: reading aids, no movement */
+/* the spec table: the row under the pointer tints, so the eye can follow a board across seven
+   columns. Colour only (tens of times a visit), 120ms in, out on the kit's 120ms. */
+@media (hover: hover) and (pointer: fine) {
+  .spec-table tbody tr { transition: background-color var(--m-out, 120ms) var(--ease); }
+  .spec-table tbody tr:hover { background-color: color-mix(in oklab, var(--ink) 5%, transparent); transition-duration: var(--m-in, 150ms); }
+}
+
+/* the credits summary is a control: give it the link look's colour answer */
+.credits summary { cursor: pointer; transition: color 120ms var(--ease); }
+@media (hover: hover) and (pointer: fine) { .credits summary:hover { color: var(--ink); } }
+
+/* ------------------------------------------------------------ reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion="off"]) body .btn:active,
+  html:not([data-motion="off"]) a.tile:active .tile__media,
+  html:not([data-motion="off"]) .menu-card:active .panel { transform: none; }
+}
+
+
+/* ------------------------------------------------------------ the desktop menu lets go at once */
+/* The panel fades out over 120ms but stayed visible to the pointer until the fade ended, so a
+   click on the page under it in that window landed on the menu. It stops catching the pointer
+   the moment it starts closing; while it is open (or opening) it takes the pointer as before. */
+@media (min-width: 1024px) {
+  .nav .nav__item > .nav__menu { pointer-events: none; }
+  .nav .nav__item:is(:hover, :focus-within) > .nav__menu { pointer-events: auto; }
+}

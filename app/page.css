@@ -1,0 +1,185 @@
+/* Page CSS: only what sits inside a visual and the kit lacks (taste-skill system.md).
+   The spec table: 48px rows each closed by a 1px rule, labels at 13/500, nothing sticky,
+   and on a phone each board becomes its own block of rows (never a sideways scroll). */
+.spec-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--t-body);
+  font-variant-numeric: tabular-nums;
+}
+.spec-table th,
+.spec-table td {
+  text-align: left;
+  font-weight: 400;
+  padding: var(--s-4) var(--s-4) var(--s-4) 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.spec-table thead th {
+  font-size: var(--t-label);
+  font-weight: 500;
+  color: var(--muted);
+  padding-block: 0 var(--s-3);
+  border-bottom-color: var(--line-strong);
+}
+.spec-table tbody th {
+  font-family: var(--font-text);
+  font-weight: 500;
+}
+/* a long board or chip name wraps between words instead of widening the table past the screen */
+.spec-table :is(th, td) { overflow-wrap: break-word; }
+.spec-table tbody th { text-wrap: balance; }
+/* the one flag a buyer must notice: 3.3 V logic, marked by weight, never by colour */
+.spec-table .is-flag { font-weight: 500; }
+.spec-table .is-flag::after { content: " · 3.3 V parts only"; color: var(--muted); font-weight: 400; }
+
+@media (max-width: 1023px) and (min-width: 640px) {
+  .spec-table { font-size: var(--t-small); }
+  .spec-table .is-flag::after { content: none; }
+  /* seven columns in 700px: a long chip name may break inside a word before it widens the page */
+  .spec-table tbody td { overflow-wrap: anywhere; }
+}
+
+@media (max-width: 639px) {
+  .spec-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .spec-table, .spec-table tbody { display: block; }
+  .spec-table tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--s-3);
+    padding-block: var(--s-3);
+    border-bottom: 1px solid var(--line);
+  }
+  .spec-table tbody th { grid-column: 1 / -1; border: 0; padding: 0 0 var(--s-2); font-size: var(--t-card); }
+  .spec-table td { border: 0; padding: 2px 0; font-size: var(--t-small); }
+  .spec-table td::before { content: attr(data-label) " "; color: var(--muted); }
+  /* the phone shows the four specs that decide a first board; the rest live in the desktop table */
+  .spec-table td:is([data-label="Clock"], [data-label="Flash"], [data-label="RAM"]) { display: none; }
+  .spec-table .is-flag::after { content: none; }
+}
+
+/* the diagram panel and the code frame share the lit ground; the bench photo fills its panel */
+#uses .panel { --p-h: 340px; }
+#uses .panel > .frame__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 639px) { #uses .panel { --p-h: 220px; } }
+
+/* projects: four 4:3 tiles in one row at 1440, two-up from 640 to 1023 */
+#projects .tile .step-num { margin-bottom: calc(-1 * var(--s-2)); }
+@media (min-width: 640px) and (max-width: 1023px) {
+  #projects .tile.span-3 { grid-column: span 6; }
+}
+
+/* phone screens (layout-v4: a section is one or two screens; --hm sets the phone count) */
+@media (max-width: 639px) {
+  #boards { --hm: 2; }
+  #boards .tile.span-4 { grid-column: 1 / -1; }
+  #boards .tile__media { --tile-ratio: 3 / 2; }
+  #sketch .rows--spec .rows__value { text-align: right; }
+}
+
+/* close-word: the name set from line to line, hand-set per breakpoint (never scaled by transform).
+   "Sketchbench" is 11 letters of Sora: the kit's phone size (19vw) runs past 342px. */
+@media (max-width: 1023px) { .closing .closing__cta .close__word { font-size: 14vw; } }
+@media (max-width: 639px)  { .closing .closing__cta .close__word { font-size: 12.6vw; } }
+
+/* the close's head row: on a phone the words take the full column and wrap inside it */
+@media (max-width: 639px) {
+  .closing__cta > .section-head--split > div { flex: 1 1 100%; min-width: 0; }
+}
+
+/* the line-up stays one row of three on a tablet, so the section is one screen with no half-empty row */
+@media (min-width: 640px) and (max-width: 1023px) {
+  #boards .tile.span-4 { grid-column: span 4; }
+  #boards .tile__media { --tile-ratio: 1 / 1; }
+}
+
+/* ------------------------------------------------------------ hero: the stage
+   The word ARDUINO set huge, the cut-out board in front of it, the words and actions in one row
+   under them. The scene takes what the first screen leaves after the copy row. */
+.hero--stage { overflow: clip; }
+.hero-text.hero-stage { height: 100%; display: grid; grid-template-rows: minmax(0, 1fr) auto; row-gap: var(--s-6); }
+.stage__scene { position: relative; min-height: 0; isolation: isolate; }
+/* a soft spotlight on the putty, lighter where the board stands: the product-shot ground */
+.stage__scene::before {
+  content: ""; position: absolute; inset: -8% -20%; z-index: -1; pointer-events: none;
+  background: radial-gradient(48% 52% at 50% 56%, color-mix(in oklab, #ffffff 46%, transparent), transparent 72%);
+}
+.stage__drift { position: absolute; inset: 0; display: grid; place-items: center; }
+.stage__word {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: min(17.2vw, 262px);
+  line-height: 0.78;
+  letter-spacing: -0.065em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  /* sits a little above the board's centre, so the board covers the lower half of the letters */
+  translate: 0.03em -14%;
+  /* ink at the cap line, melting into the ground toward the baseline: the board reads as in front */
+  background: linear-gradient(180deg, var(--ink) 8%, color-mix(in oklab, var(--ink) 62%, var(--bg)) 58%, color-mix(in oklab, var(--ink) 14%, var(--bg)) 100%);
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent;
+  user-select: none;
+}
+.stage__tilt { height: 100%; display: grid; place-items: center; perspective: 1400px; }
+.stage__tilt > .stage__board { transform-style: preserve-3d; }
+.stage__board { position: relative; height: min(100%, 540px, 72vw); aspect-ratio: 1600 / 1373; translate: 0 6%; }
+.stage__board > img { position: relative; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 28px 32px rgb(20 16 10 / 0.22)); }
+/* the contact shadow where the board meets the bench */
+.stage__shadow {
+  position: absolute; left: 12%; right: 6%; bottom: 2%; height: 16%;
+  background: radial-gradient(closest-side, rgb(20 16 10 / 0.34), transparent);
+  transform: translateY(14%);
+}
+.stage__copy { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; }
+.stage__copy > * + * { margin-top: 0; }
+.stage__copy h1 { grid-column: 1 / span 6; font-size: calc(var(--ly-scale) * clamp(40px, 2.6vw + 26px, 66px)); text-wrap: balance; }
+.stage__side { grid-column: 8 / -1; display: grid; gap: var(--s-5); }
+.stage__side .hero__lead { max-width: 44ch; color: var(--muted); }
+.stage__side .btn-row { margin: 0; }
+
+@media (max-width: 1023px) {
+  .stage__copy { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-5); }
+  .stage__copy h1, .stage__side { grid-column: 1 / -1; }
+}
+@media (max-width: 639px) {
+  .hero-text.hero-stage { grid-template-rows: auto auto; row-gap: var(--s-5); }
+  .stage__scene { height: clamp(240px, 42svh, 380px); }
+  .stage__word { font-size: 17.6vw; translate: 0.03em -128%; }
+  .stage__board { height: min(86%, 66vw); translate: 0 18%; }
+}
+
+/* the Blink sketch: the code font is wide (Martian Mono), and the frame narrows with its panel
+   (--w: 84% in Sections.tsx gives it room from 1024 up; a phone is narrower still). A line that does not fit soft-wraps under its own indent, as an editor with word wrap
+   does, instead of being cut off by the fragment's clip. */
+#sketch .ui-code__ln { white-space: pre-wrap; overflow-wrap: anywhere; padding-left: calc(48px + 4ch); text-indent: -4ch; }
+@media (max-width: 1279px) { #sketch .ui-code__pre { font-size: 12px; line-height: 19px; } }
+
+/* viewport-fit=cover lets the page run under a landscape phone's notch: the content edges keep
+   clear of it, on both sides alike so the left and right edges stay equal */
+.wrap, .container {
+  width: min(100% - 2 * max(var(--gut), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)), var(--container));
+}
+
+/* ------------------------------------------------------------ compare: each row opens its datasheet */
+/* The board's name is the link; its ::after stretches over the whole row, so a click anywhere on
+   the row opens the maker's PDF. Under the name, a small "Datasheet ↗" cue says what a click does. */
+.spec-row { position: relative; cursor: pointer; }
+.spec-row__link { color: inherit; text-decoration: none; display: inline-flex; flex-direction: column; gap: 2px; }
+.spec-row__link::after { content: ""; position: absolute; inset: 0; }
+.spec-row__link:focus-visible { outline: none; }
+.spec-row:has(.spec-row__link:focus-visible) { outline: 2px solid var(--action); outline-offset: -2px; border-radius: 6px; }
+.spec-row__cue {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: var(--t-label); font-weight: 500; color: color-mix(in oklab, var(--action) 72%, var(--ink));
+}
+.spec-row__arrow { display: inline-block; transition: transform 200ms var(--ease); }
+@media (hover: hover) and (pointer: fine) {
+  .spec-row:hover .spec-row__arrow { transform: translate(2px, -2px); }
+  .spec-row:hover .spec-row__link { text-decoration: underline 1px; text-underline-offset: 4px; }
+  .spec-row:hover .spec-row__cue { text-decoration: none; }
+}
+@media (max-width: 639px) {
+  .spec-row__link { flex-direction: row; align-items: baseline; justify-content: space-between; width: 100%; gap: var(--s-3); }
+}

@@ -1,0 +1,21 @@
+# dependencies and build output (rebuilt from package.json with `npm ci && npm run build`)
+node_modules
+.next
+out
+next-env.d.ts
+*.tsbuildinfo
+
+# local secrets, if any are ever added
+.env*
+!.env.example
+
+# local tool state and scratch output (contains machine paths, not part of the site)
+.claude/
+.taste-skill/
+.playwright-cli
+graphify-out
+shots
+
+# OS / editor noise
+.DS_Store
+*.log
